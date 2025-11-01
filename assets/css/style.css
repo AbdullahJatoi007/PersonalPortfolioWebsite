@@ -88,7 +88,9 @@ body {
     background: var(--accent-hover);
 }
 
-/* Navigation */
+/* ==============================
+   NAVIGATION BAR
+   ============================== */
 .navbar {
     position: fixed;
     top: 0;
@@ -98,10 +100,11 @@ body {
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     box-shadow: 0 4px 32px var(--shadow);
-    z-index: 1000;
+    border-bottom: 1px solid var(--border-color);
     padding: 1rem 0;
     transition: all 0.3s ease;
-    border-bottom: 1px solid var(--border-color);
+    z-index: 1000;
+    pointer-events: auto; /* ✅ ensures clicks are allowed */
 }
 
 .navbar.scrolled {
@@ -109,6 +112,7 @@ body {
     box-shadow: 0 8px 32px var(--shadow-lg);
 }
 
+/* Container for logo + nav links + buttons */
 .nav-container {
     max-width: 1200px;
     margin: 0 auto;
@@ -116,8 +120,12 @@ body {
     justify-content: space-between;
     align-items: center;
     padding: 0 2rem;
+    position: relative;
+    z-index: 2; /* ✅ make sure it's above any background effects */
+    pointer-events: auto;
 }
 
+/* Logo Styling */
 .logo {
     font-size: 1.75rem;
     font-weight: 800;
@@ -128,17 +136,20 @@ body {
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+    pointer-events: auto;
 }
 
 .logo:hover {
     transform: scale(1.05);
 }
 
+/* Navigation Links */
 .nav-links {
     display: flex;
     list-style: none;
     gap: 2.5rem;
     align-items: center;
+    pointer-events: auto;
 }
 
 .nav-link {
@@ -149,6 +160,7 @@ body {
     position: relative;
     transition: all 0.3s ease;
     padding: 0.5rem 0;
+    pointer-events: auto; /* ✅ important: makes links clickable */
 }
 
 .nav-link::after {
@@ -173,11 +185,20 @@ body {
     transform: translateY(-2px);
 }
 
+/* Nav Controls (theme toggle, menu icon) */
 .nav-controls {
     display: flex;
     align-items: center;
     gap: 1rem;
+    z-index: 2;
+    pointer-events: auto;
 }
+
+/* Optional: For safety — ensure nothing blocks the navbar */
+.navbar * {
+    pointer-events: auto !important;
+}
+
 
 .mobile-menu-toggle {
     display: none;
@@ -1217,314 +1238,333 @@ body {
     transform: translateY(-2px);
 }
 
-/* Projects Section */
-.projects {
-    background: var(--bg-secondary);
-    position: relative;
+
+
+
+
+
+
+
+
+
+
+/* Portfolio Section */
+.portfolio {
+    padding: 80px 20px;
+    background: var(--bg-primary);
+    font-family: 'Poppins', sans-serif;
 }
 
-.projects::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: 
-        radial-gradient(circle at 30% 30%, rgba(217, 70, 239, 0.05) 0%, transparent 50%),
-        radial-gradient(circle at 70% 70%, rgba(99, 102, 241, 0.05) 0%, transparent 50%);
-    pointer-events: none;
-}
-
-.projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
-    gap: 3rem;
-    opacity: 0;
-    transform: translateY(30px);
-    transition: all 0.6s ease;
-}
-
-.projects-grid.animate {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.project-card {
-    background: var(--card-bg);
-    border-radius: 24px;
-    overflow: hidden;
-    box-shadow: 0 8px 32px var(--shadow);
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    border: 1px solid var(--border-color);
-    position: relative;
-    opacity: 0;
-    transform: translateY(30px);
-}
-
-.project-card.animate {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.project-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
-    opacity: 0;
-    transition: opacity 0.4s ease;
-    z-index: 1;
-}
-
-.project-card:hover::before {
-    opacity: 1;
-}
-
-.project-card:hover {
-    transform: translateY(-12px) scale(1.02);
-    box-shadow: 0 20px 60px var(--shadow-lg);
-    border-color: var(--accent-color);
-}
-
-.project-image-container {
-    position: relative;
-    overflow: hidden;
-    height: 250px;
-}
-
-.project-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: all 0.4s ease;
-    filter: brightness(0.9);
-}
-
-.project-card:hover .project-image {
-    transform: scale(1.1);
-    filter: brightness(1);
-}
-
-.project-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(135deg, rgba(102, 126, 234, 0.8) 0%, rgba(118, 75, 162, 0.8) 100%);
-    opacity: 0;
-    transition: all 0.4s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 2;
-}
-
-.project-card:hover .project-overlay {
-    opacity: 1;
-}
-
-.project-overlay-content {
+.portfolio .section-title {
     text-align: center;
-    color: white;
-    transform: translateY(20px);
+    margin-bottom: 60px;
+}
+
+.portfolio .section-title h2 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.portfolio .section-title p {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Portfolio Grid */
+.isotope-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+/* Portfolio Card */
+.portfolio-wrapper {
+    background: var(--card-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.portfolio-wrapper:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 30px var(--shadow-lg);
+}
+
+/* Portfolio Image & Hover Overlay */
+.portfolio-image {
+    position: relative;
+    overflow: hidden;
+}
+
+.portfolio-image img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
     transition: transform 0.4s ease;
 }
 
-.project-card:hover .project-overlay-content {
-    transform: translateY(0);
+.portfolio-wrapper:hover .portfolio-image img {
+    transform: scale(1.05);
 }
 
-.project-overlay h4 {
-    font-size: 1.5rem;
-    font-weight: 700;
-    margin-bottom: 0.5rem;
+/* Overlay */
+.portfolio-hover {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    opacity: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    transition: opacity 0.3s ease;
+    z-index: 2;
 }
 
-.project-overlay p {
-    font-size: 0.9rem;
-    opacity: 0.9;
+.portfolio-wrapper:hover .portfolio-hover {
+    opacity: 1;
 }
 
-.project-content {
-    padding: 2.5rem;
-    position: relative;
-    z-index: 3;
+/* Action Buttons (Eye & Arrow) */
+.action-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent-color);
+    color: var(--text-primary);
+    font-size: 1.3rem;
+    transition: all 0.3s ease;
 }
 
-.project-header {
+.action-btn:hover {
+    background: var(--accent-hover);
+    transform: scale(1.1);
+}
+
+/* Portfolio Content */
+.portfolio-content {
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.portfolio-meta {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 1.5rem;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-}
-
-.project-category {
-    display: inline-block;
-    background: var(--gradient-1);
-    color: white;
-    padding: 0.5rem 1rem;
-    border-radius: 20px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-.project-platform {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    background: var(--bg-tertiary);
-    color: var(--text-secondary);
-    padding: 0.5rem 1rem;
-    border-radius: 20px;
-    font-size: 0.8rem;
-    font-weight: 500;
-    border: 1px solid var(--border-color);
-}
-
-.project-card h3 {
-    margin-bottom: 1rem;
-    color: var(--text-primary);
-    font-weight: 700;
-    font-size: 1.4rem;
-    line-height: 1.3;
-}
-
-.project-card p {
-    margin-bottom: 2rem;
-    color: var(--text-secondary);
-    line-height: 1.7;
-    font-size: 1rem;
-}
-
-.project-tech {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 2rem;
-}
-
-.tech-tag {
-    background: var(--bg-tertiary);
-    color: var(--text-secondary);
-    padding: 0.4rem 0.8rem;
-    border-radius: 12px;
-    font-size: 0.8rem;
-    font-weight: 500;
-    border: 1px solid var(--border-color);
-}
-
-.project-links {
-    display: flex;
-    gap: 1rem;
-    align-items: center;
-}
-
-.project-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    background: var(--gradient-1);
-    color: white;
-    padding: 0.875rem 1.75rem;
-    text-decoration: none;
-    border-radius: 16px;
-    font-weight: 600;
-    font-size: 0.95rem;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 20px rgba(102, 126, 234, 0.3);
-    position: relative;
-    overflow: hidden;
-}
-
-.project-link::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-    transition: left 0.5s;
-}
-
-.project-link:hover::before {
-    left: 100%;
-}
-
-.project-link:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 30px rgba(102, 126, 234, 0.4);
-}
-
-.project-link.secondary {
-    background: transparent;
-    color: var(--text-primary);
-    border: 2px solid var(--border-color);
-    box-shadow: none;
-}
-
-.project-link.secondary:hover {
-    background: var(--bg-tertiary);
-    border-color: var(--accent-color);
-    color: var(--accent-color);
-    transform: translateY(-3px);
-    box-shadow: 0 8px 30px var(--shadow);
-}
-
-.project-link i {
     font-size: 0.9rem;
-}
-
-/* Project Stats */
-.project-stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-    margin-top: 1.5rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--border-color);
-}
-
-.project-stat {
-    text-align: center;
-}
-
-.project-stat-number {
-    display: block;
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--accent-color);
-    margin-bottom: 0.25rem;
-}
-
-.project-stat-label {
-    font-size: 0.8rem;
+    margin-bottom: 10px;
     color: var(--text-light);
-    text-transform: uppercase;
-    letter-spacing: 1px;
 }
 
-.projects-actions {
+.project-rating i {
+    color: #facc15; /* Gold for stars */
+    margin-right: 4px;
+}
+
+.portfolio-content h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.portfolio-content p {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+}
+
+.portfolio-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tech-badge {
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+/* Portfolio CTA */
+.portfolio-cta {
+    margin-top: 60px;
     text-align: center;
-    margin-top: 4rem;
-    opacity: 0;
-    transform: translateY(30px);
-    transition: all 0.6s ease;
 }
 
-.projects-actions.animate {
-    opacity: 1;
-    transform: translateY(0);
+.portfolio-cta h4 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--text-primary);
 }
+
+.portfolio-cta p {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+}
+
+.cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 6px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: var(--accent-color);
+    color: var(--text-primary);
+}
+
+.btn-primary:hover {
+    background: var(--accent-hover);
+}
+
+.btn-outline {
+    border: 2px solid var(--accent-color);
+    color: var(--accent-color);
+}
+
+.btn-outline:hover {
+    background: var(--accent-color);
+    color: var(--text-primary);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .isotope-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .isotope-container {
+        grid-template-columns: 1fr;
+    }
+
+    .portfolio-image img {
+        height: 200px;
+    }
+
+    .cta-buttons {
+        flex-direction: column;
+    }
+}
+/* Portfolio Hover Buttons */
+.portfolio-hover .action-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.portfolio-hover .view-btn {
+    background: var(--accent-color);
+}
+
+.portfolio-hover .link-btn {
+    background: var(--gradient-2);
+}
+
+.portfolio-hover .action-btn:hover {
+    transform: scale(1.15);
+    box-shadow: 0 6px 15px var(--shadow-lg);
+}
+
+/* Space between buttons */
+.portfolio-hover .action-btn + .action-btn {
+    margin-left: 15px;
+}
+/* Portfolio Hover Actions */
+.portfolio-actions {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  gap: 15px;
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 10;
+}
+
+.portfolio-wrapper:hover .portfolio-actions {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* Icon Buttons */
+.portfolio-actions a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--accent-color);
+  color: var(--text-primary);
+  font-size: 1.25rem;
+  text-decoration: none;
+  box-shadow: 0 4px 12px var(--shadow-lg);
+  transition: all 0.3s ease;
+}
+
+.portfolio-actions a:hover {
+  background: var(--accent-hover);
+  color: var(--text-primary);
+  transform: scale(1.2);
+  box-shadow: 0 6px 16px var(--shadow-lg);
+}
+
+/* Differentiate the arrow icon for project link */
+.portfolio-actions a[target="_blank"] {
+  background: var(--accent-light);
+}
+
+.portfolio-actions a[target="_blank"]:hover {
+  background: var(--gradient-1);
+  color: var(--text-primary);
+}
+
+/* Optional: add a subtle glow */
+.portfolio-actions a:hover i {
+  filter: drop-shadow(0 0 5px var(--accent-color));
+}
+
+
+
+
 
 /* Blog Section */
 .blog {

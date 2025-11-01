@@ -59,34 +59,52 @@ function initSmoothScroll() {
     });
 }
 
+// ==============================
 // Active Navigation Highlighting
+// Works for both multi-page and single-page setups
+// ==============================
+
 function initActiveNavigation() {
     const sections = document.querySelectorAll('.section, .hero');
     const navLinks = document.querySelectorAll('.nav-link');
-    
+
+    // If there are no sections, exit (multi-page mode)
+    if (sections.length === 0) return;
+
     function updateActiveNav() {
         let current = '';
-        
+
+        // Detect current visible section
         sections.forEach(section => {
-            const sectionTop = section.offsetTop - 100;
+            const sectionTop = section.offsetTop - 120; // offset for fixed navbar
             const sectionHeight = section.offsetHeight;
-            
+
             if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
                 current = section.getAttribute('id');
             }
         });
-        
+
+        // Update active link based on visible section
         navLinks.forEach(link => {
             link.classList.remove('active');
-            if (link.getAttribute('href') === `#${current}`) {
+
+            // Only apply active state for hash-based links
+            const href = link.getAttribute('href');
+            if (href && href.startsWith('#') && href === `#${current}`) {
                 link.classList.add('active');
             }
         });
     }
-    
+
+    // Run on scroll and on page load
     window.addEventListener('scroll', updateActiveNav);
-    updateActiveNav(); // Initial call
+    window.addEventListener('load', updateActiveNav);
+    updateActiveNav();
 }
+
+// Initialize when the DOM is ready
+document.addEventListener('DOMContentLoaded', initActiveNavigation);
+
 
 // Scroll-based Animations
 function initScrollAnimations() {
