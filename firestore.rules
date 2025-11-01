@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Allow read access to projects collection
+    match /projects/{document} {
+      allow read: if true;
+      allow write: if false; // Only allow writes from admin/backend
+    }
+    
+    // Allow read access to blogs collection
+    match /blogs/{document} {
+      allow read: if true;
+      allow write: if false; // Only allow writes from admin/backend
+    }
+    
+    // Allow write access to messages collection for contact form
+    match /messages/{document} {
+      allow read: if false; // Only allow reads from admin/backend
+      allow write: if true; // Allow anyone to submit contact messages
+    }
+  }
+}
+
+
+
